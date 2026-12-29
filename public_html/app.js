@@ -19,10 +19,22 @@ function setMenu(open){
 menu.addEventListener('click',()=>setMenu(!nav.classList.contains('on')));
 document.addEventListener('click',e=>{if(!menu.contains(e.target))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('on')){setMenu(false);menu.focus()}});
+const compact=window.matchMedia('(max-width:1000px)');
+compact.addEventListener?.('change',()=>setMenu(false));
+document.addEventListener('focusin',e=>{
+  if(nav.classList.contains('on')&&!nav.contains(e.target)&&e.target!==menu)setMenu(false);
+});
 const links=Array.from(nav.querySelectorAll('a[href^="#"]'));
+let activeLink;
 function update(){
   const item=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=145).at(-1);
-  links.forEach(a=>a.classList.toggle('active',a===item));
+  if(item===activeLink)return;
+  activeLink=item;
+  links.forEach(a=>{
+    a.classList.toggle('active',a===item);
+    if(a===item)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
 }
 window.addEventListener('scroll',update,{passive:true});
 update();

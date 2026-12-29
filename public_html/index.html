@@ -3,50 +3,109 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Human Trust Federation</title>
-    <meta name="description" content="A proposal for mutual recognition between trust centres. Explore the model directory, audit rules, manifesto and draft charter.">
+    <title>Human Trust Federation – Trust centres and their authority</title>
+    <meta name="description" content="How can independent trust centres recognise one another? Try the HTF model directory, read the manifesto and draft charter, and explore how to appeal a decision.">
     <meta name="theme-color" content="#ffffff">
-    <link rel="icon" href="HTF.png">
-    <link rel="stylesheet" href="style.css">
-    <script defer src="app.js"></script>
-  <link rel="canonical" href="https://htf.network/">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://htf.network/">
     <link rel="alternate" hreflang="en" href="https://htf.network/">
     <link rel="alternate" hreflang="ru" href="https://htf.network/ru/">
     <link rel="alternate" hreflang="x-default" href="https://htf.network/">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Human Trust Federation">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:url" content="https://htf.network/">
+    <meta property="og:title" content="Human Trust Federation – Trust centres and their authority">
+    <meta property="og:description" content="How can independent trust centres recognise one another? Try the HTF model directory, read the manifesto and draft charter, and explore how to appeal a decision.">
+    <meta property="og:image" content="https://htf.network/preview-en.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Human Trust Federation emblem and the words “Trust can be verified.”">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://htf.network/preview-en.jpg">
+    <meta name="twitter:image:alt" content="Human Trust Federation emblem and the words “Trust can be verified.”">
+    <link rel="preload" href="inter-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://htf.network/#website",
+          "url": "https://htf.network/",
+          "name": "Human Trust Federation",
+          "alternateName": "HTF",
+          "inLanguage": [
+            "en",
+            "ru"
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://htf.network/#webpage",
+          "url": "https://htf.network/",
+          "name": "Human Trust Federation – Trust centres and their authority",
+          "description": "How can independent trust centres recognise one another? Try the HTF model directory, read the manifesto and draft charter, and explore how to appeal a decision.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://htf.network/#website"
+          },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://htf.network/preview-en.jpg",
+            "width": 1200,
+            "height": 630
+          }
+        }
+      ]
+    }
+    </script>
   </head>
   <body class="fed" id="start">
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="container bar">
-        <a class="logo" href="#start" aria-label="Human Trust Federation home"><img src="HTF.png" alt="">Human Trust<br>Federation</a>
-        <button aria-expanded="false" aria-controls="nav" class="menu">Menu</button>
-        <nav id="nav" aria-label="Sections">
-          <a href="#centres">Centres</a>
-          <a href="#manifest">Manifesto</a>
-          <a href="#rules">Charter</a>
-          <a href="#appeal">Appeals</a>
-          <a href="#join">Join</a>
-        </nav>
+        <div class="mast">
+          <a class="logo" href="#start" aria-label="Human Trust Federation home"><img src="icon.png" width="53" height="53" alt="">Human Trust<br>Federation</a>
+          <button aria-expanded="false" aria-controls="nav" class="menu" type="button">Menu</button>
+          <nav id="nav" aria-label="Sections">
+            <a href="#centres">Centres</a>
+            <a href="#manifest">Manifesto</a>
+            <a href="#rules">Charter</a>
+            <a href="#appeal">Appeals</a>
+            <a href="#join">Join</a>
+          </nav>
+          <a class="lang" href="ru/" lang="ru" hreflang="ru" aria-label="RU — Русский" title="Русский">RU</a>
+        </div>
         <div class="project-links">
           <a class="cross" href="https://hinp.org/">HInP protocol</a>
           <a class="cross" href="https://homosapience.org/">Homo Sapience</a>
         </div>
-        <a class="lang" href="ru/" lang="ru" hreflang="ru" aria-label="Русский" title="Русский">RU</a>
       </div>
     </header>
     <main id="main">
       <section class="hero">
         <div class="container stage">
           <div class="intro">
-            <div class="eyebrow">Human Trust Federation   /   Initiative</div>
-            <h1>Trust can be<br><em>verified.</em></h1>
-            <p class="lede">The Human Trust Federation proposes shared rules for independent organisations. Who verified a claim? For how long? How can someone challenge an error?</p>
+            <div class="eyebrow">Human Trust Federation <span>Initiative</span></div>
+            <h1>Trust can be <br><em>verified.</em></h1>
+            <p class="lede">The Human Trust Federation proposes common rules for trust centres. See who can verify a claim, how long it remains valid and how to challenge a decision.</p>
             <div class="actions">
               <a class="btn" href="#centres">Check authority</a>
               <a class="under" href="#manifest">Read the manifesto</a>
             </div>
           </div>
-          <div class="crest"><img src="HTF.png" alt="The Federation mark. Three independent parts surround an open centre.">
+          <div class="crest">
+            <img src="htf-400.webp"
+                 srcset="htf-400.webp 400w, htf-800.webp 800w"
+                 sizes="(max-width: 760px) min(51vw, 262px), min(34vw, 415px)"
+                 width="800" height="800" alt="The Federation mark. Three independent parts surround an open centre.">
           </div>
         </div>
       </section>
@@ -59,6 +118,7 @@
             </div>
             <p>Choose an issuer and a claim. In this example, the booking service decides whose evidence to accept.</p>
           </div>
+          <noscript><p class="note">Enable JavaScript to try the interactive example. The other sections and documents are available below.</p></noscript>
           <div class="play">
             <div class="controls">
               <h3>Issuer</h3>
@@ -91,7 +151,7 @@
           <div class="split">
             <div class="sticker">
               <div class="eyebrow">Discussion draft</div>
-              <h2>Manifesto</h2>
+              <h2>HTF manifesto</h2>
               <p class="lede">We want to know whom we trust, what we trust them to do and how to change our minds. We must retain that choice when software acts on our behalf.</p>
               <div class="actions">
                 <a class="btn" href="HTF-Manifest-EN.pdf">Manifesto · PDF</a>
@@ -133,7 +193,7 @@
           <div class="split">
             <div class="sticker">
               <div class="eyebrow">Governance and audit</div>
-              <h2>Draft charter</h2>
+              <h2>HTF draft charter</h2>
               <p class="lede">Membership, recognition as a centre and access to a resource are three separate decisions. These 16 articles propose rules for the pilot.</p>
               <div class="actions">
                 <a class="btn" href="HTF-Charter-EN.pdf">Charter · PDF</a>
@@ -271,7 +331,6 @@
             <div class="sticker">
               <div class="eyebrow">Origins</div>
               <h2>Where the Federation began</h2>
-              <p class="lede"></p>
             </div>
             <div>
               <p class="lede">The <a href="https://homosapience.org/en/manifest">Homo Sapience manifesto</a> asked how to establish human presence online. <a href="https://hinp.org/#protocol">HInP</a> adds rules for agents. The Federation aims to agree how independent reviewers can assess centres whose evidence services rely on.</p>
@@ -287,6 +346,7 @@
           <a href="https://homosapience.org/en/manifest">Homo Sapience</a>
           <a href="https://hinp.org/">HInP protocol</a>
           <a href="HTF.png" download>HTF mark · PNG</a>
+          <a href="#history">HTF history</a>
           <a href="#start">Back to top</a>
         </div>
       </div>
