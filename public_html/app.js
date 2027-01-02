@@ -68,26 +68,49 @@ function checklist(file,title,items){
 
 let centre=0,claim=0;
 const issuers=[
- [tr('Яхтенный клуб', 'Yacht club'),tr('Членство подтверждено', 'Membership confirmed'),tr('Клуб подтверждает, что клиент состоит в нём. Сервис отдельно проверяет поручение и согласие клиента.', 'The club confirms membership. The service checks the mandate and the customer’s consent separately.'),tr('30 дней', '30 days'),tr('запись клуба об отзыве', 'the club’s revocation record')],
- [tr('Центр проверки', 'Verification centre'),tr('Участие подтверждено', 'Participation confirmed'),tr('Метод проверки дал положительный результат во время сеанса. Для нового действия может потребоваться новая проверка.', 'The check succeeded during this session. A new action may need a fresh check.'),tr('10 минут', '10 minutes'),tr('статус сеанса у центра', 'session status at the centre')],
- [tr('Сервис брони', 'Booking service'),tr('Условия подтверждены', 'Terms confirmed'),tr('Сервис подтверждает цену и срок своего предложения. Клиенту ещё предстоит согласовать конкретную заявку.', 'The service confirms the price and validity of its offer. The customer still has to approve this booking request.'),tr('15 минут', '15 minutes'),tr('статус предложения у сервиса', 'offer status at the service')]
+  [tr('Сервис проверки участия','Participation service'),tr('Есть признаки участия','Evidence of participation'),
+   tr('Во время проверки сервис обнаружил признаки участия человека. Подтверждение отправки точного текста потребуется отдельно.','The check found signs of human participation. The person must still confirm the exact text to send.'),
+   tr('Только в этом сеансе. Проверить статус у сервиса.','This session only. Check status with the service.')],
+  [tr('Местный центр','Local centre'),tr('Право голоса подтверждено','Eligibility confirmed'),
+   tr('После очной проверки центр сообщил о праве участия в одном опросе. Имя и копия документа остались за пределами опроса.','After an in-person check the centre attests to eligibility for this poll. The organiser receives neither a name nor a copy of the document.'),
+   tr('До закрытия опроса или отзыва центром.','Until the poll closes or the centre revokes its attestation.')],
+  [tr('Организатор голосования','Poll organiser'),tr('Бюллетень пока свободен','Ballot still available'),
+   tr('Организатор проверяет использование бюллетеня в одном опросе. Сам номер бюллетеня не доказывает уникальность человека.','The organiser checks whether a ballot has been used in this poll. Its number alone does not establish a unique voter.'),
+   tr('До первой подачи или закрытия опроса.','Until first use or the end of the poll.')]
 ];
 function verify(){
- const [name,yes,explain,term,revocation]=issuers[centre];
- const blocked=byId('suspend').checked,ok=centre===claim&&!blocked;
- const why=blocked?tr('Принимающий домен временно приостановил признание этого центра. Для проверки требуется другое допустимое основание.', 'The receiving domain has suspended recognition of this centre. The service needs another acceptable source of evidence.'):
-   claim===3?tr('Ни один из этих центров не может разрешить оплату за клиента. Для оплаты нужно его личное согласие.', 'None of these centres can authorise a payment on the customer’s behalf. Only the customer may consent.'):
-   tr('Для этого факта в примере признан другой источник — «', 'The recognised source for this claim is the ')+issuers[claim][0]+tr('». Полномочия каждого источника ограничены.', '. Each issuer has limited authority.');
- display('recognition',ok?'allow':'deny',ok?tr('В пределах признания', 'Within scope'):blocked?tr('Признание приостановлено', 'Recognition suspended'):tr('Вне полномочий', 'Outside scope'),ok?yes:tr('Подтверждение не принято', 'Evidence declined'),ok?explain:why,name+tr(' · Срок подтверждения — ', ' · Valid for ')+term+tr('. Проверка отзыва — ', '. Check revocation via ')+revocation+'.');
+ const [name,yes,explain,term]=issuers[centre];
+ const show=(status,label,title,message,detail)=>display('recognition',status,label,title,message,detail);
+ if(claim===3){
+   return show('deny','Human Only',tr('Агент остаётся программой','The agent remains software'),
+     tr('Никакой центр не может передать агенту право участвовать в личной беседе как человек.','No centre may give an agent the right to participate as a person in a human-only conversation.'),
+     tr('Поручение можно рассмотреть в режиме Mixed.','A mandate can be evaluated in Mixed.'));
+ }
+ if(byId('refuse').checked){
+   return show('review',tr('Выбор человека','Your choice'),tr('Нужен другой способ','Try another method'),
+     tr('Остановлена только эта проверка. Отказ не делает вас ботом. Попросите альтернативу без передачи биометрии.','Only this check is on hold. Declining a method does not make you a bot. Ask for a non-biometric alternative.'),
+     tr('Ни один образец не был запрошен.','No sample was requested.'));
+ }
+ if(byId('suspend').checked){
+   return show('deny',tr('Признание приостановлено','Recognition suspended'),tr('Подтверждение не принято','Evidence declined'),
+     tr('Выберите другой признанный источник или запросите пересмотр приостановки.','Choose another recognised source or ask for a review of the suspension.'),name);
+ }
+ if(centre!==claim){
+   return show('deny',tr('Вне полномочий','Outside scope'),tr('Нужен другой источник','A different issuer is needed'),
+     tr('В этой модели данный факт может проверить другой источник.','In this example, the community recognises a different issuer for this claim.'),issuers[claim][0]);
+ }
+ show('allow',tr('В пределах признания','Within scope'),yes,explain,term);
 }
 bindGroup('issuer',n=>{centre=n;verify()});
 bindGroup('claim',n=>{claim=n;verify()});
-byId('suspend').addEventListener('change',verify);verify();
+for (const id of ['suspend','refuse']) byId(id).addEventListener('change',verify);
+verify();
 const appeals=[
  [tr('Владельцу сервиса', 'To the service owner'),tr('Прошу назвать применённое правило доступа и объяснить причину отказа. Если требуется дополнительное подтверждение, укажите, как его предоставить.', 'Please identify the access rule applied and explain the refusal. If you need further evidence, please tell me how to provide it.')],
  [tr('Центру, выдавшему удостоверение', 'To the credential issuer'),tr('Прошу проверить факт, указанный в удостоверении, и его текущий статус. В случае ошибки прошу исправить сведения и сообщить порядок повторной проверки.', 'Please check the claim in my credential and its current status. If it is inaccurate, please correct it and explain how to request a new check.')],
  [tr('Секретариату Федерации', 'To the Federation Secretariat'),tr('Прошу проверить, соблюдена ли процедура признания центра. Прошу указать, какие подтверждения и на какой срок входят в область признания.', 'Please check whether the recognition procedure was followed. Which claims does this recognition cover, and for how long?')],
- [tr('Независимой коллегии через секретариат', 'To the independent panel via the Secretariat'),tr('Прошу пересмотреть ответ по обращению либо отсутствие ответа. Первоначальное обращение от [дата]. Основания для пересмотра — [описание].', 'Please review the response to my complaint or the absence of a response. I first contacted you on [date]. My reasons for requesting review are [details].')]
+ [tr('Независимой коллегии через секретариат', 'To the independent panel via the Secretariat'),tr('Прошу пересмотреть ответ по обращению либо отсутствие ответа. Первоначальное обращение от [дата]. Основания для пересмотра — [описание].', 'Please review the response to my complaint or the absence of a response. I first contacted you on [date]. My reasons for requesting review are [details].')],
+ [tr('Владельцу сервиса','To the service owner'),tr('Прошу предложить доступный способ проверки без биометрии. Укажите, что требуется подтвердить, кто получит сведения, каков срок хранения и как отозвать согласие.','Please offer an accessible non-biometric check. Explain what you need to verify, who will receive the data, how long it will be retained and how to withdraw consent.')]
 ];
 const chooseIssue=bindGroup('issue',n=>{
  const [to,request]=appeals[n];
@@ -97,7 +120,7 @@ const chooseIssue=bindGroup('issue',n=>{
  byId('letterSave').onclick=()=>download('HTF-review.txt',to+'\n\n'+txt);
 });
 chooseIssue(0);
-byId('contest').addEventListener('click',()=>chooseIssue(byId('suspend').checked?2:centre===claim?1:0));
+byId('contest').addEventListener('click',()=>chooseIssue(claim===3?0:byId('refuse').checked?4:byId('suspend').checked?2:centre===claim?1:0));
 const tasks=[
  [tr('Домен', 'Domain'),tr('Определить операции и допустимые виды удостоверений.', 'Define operations and acceptable credential types.'),tr('Настроить независимую проверку ключей и статусов.', 'Set up independent checks of keys and status.'),tr('Испытать отказ, отзыв и работу без внешней аналитики.', 'Test refusal, revocation and operation without external analytics.')],
  [tr('Центр', 'Centre'),tr('Описать метод подтверждения и его пределы.', 'Describe the verification method and its limits.'),tr('Указать срок действия, адреса статусов и канал обжалования.', 'List validity periods, status endpoints and an appeals channel.'),tr('Подготовить контрольную выборку для независимого аудитора.', 'Prepare cases for independent sampling by an auditor.')],

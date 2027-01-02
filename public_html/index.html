@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Human Trust Federation – Trust centres and their authority</title>
-    <meta name="description" content="How can independent trust centres recognise one another? Try the HTF model directory, read the manifesto and draft charter, and explore how to appeal a decision.">
+    <meta name="description" content="How can a community keep a conversation human and protect pseudonyms? Compare what independent centres can verify and explore how to appeal a decision.">
     <meta name="theme-color" content="#ffffff">
     <meta name="robots" content="max-image-preview:large">
     <link rel="canonical" href="https://htf.network/">
@@ -19,15 +19,15 @@
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:url" content="https://htf.network/">
     <meta property="og:title" content="Human Trust Federation – Trust centres and their authority">
-    <meta property="og:description" content="How can independent trust centres recognise one another? Try the HTF model directory, read the manifesto and draft charter, and explore how to appeal a decision.">
+    <meta property="og:description" content="How can a community keep a conversation human and protect pseudonyms? Compare what independent centres can verify and explore how to appeal a decision.">
     <meta property="og:image" content="https://htf.network/preview-en.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Human Trust Federation emblem and the words “Trust can be verified.”">
+    <meta property="og:image:alt" content="Human Trust Federation. Human participation, with privacy by choice.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://htf.network/preview-en.jpg">
-    <meta name="twitter:image:alt" content="Human Trust Federation emblem and the words “Trust can be verified.”">
+    <meta name="twitter:image:alt" content="Human Trust Federation. Human participation, with privacy by choice.">
     <link rel="preload" href="inter-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
     <script defer src="app.js"></script>
@@ -51,7 +51,7 @@
           "@id": "https://htf.network/#webpage",
           "url": "https://htf.network/",
           "name": "Human Trust Federation – Trust centres and their authority",
-          "description": "How can independent trust centres recognise one another? Try the HTF model directory, read the manifesto and draft charter, and explore how to appeal a decision.",
+          "description": "How can a community keep a conversation human and protect pseudonyms? Compare what independent centres can verify and explore how to appeal a decision.",
           "inLanguage": "en",
           "isPartOf": {
             "@id": "https://htf.network/#website"
@@ -94,8 +94,8 @@
         <div class="container stage">
           <div class="intro">
             <div class="eyebrow">Human Trust Federation <span>Initiative</span></div>
-            <h1>Trust can be <br><em>verified.</em></h1>
-            <p class="lede">The Human Trust Federation proposes common rules for trust centres. See who can verify a claim, how long it remains valid and how to challenge a decision.</p>
+            <h1>Human participation. <em>Privacy by default.</em></h1>
+            <p class="lede">A community can reserve a discussion for people without demanding their names. HTF proposes common rules for independent trust centres, so you can choose how to participate and challenge a mistake.</p>
             <div class="actions">
               <a class="btn" href="#centres">Check authority</a>
               <a class="under" href="#manifest">Read the manifesto</a>
@@ -116,24 +116,25 @@
               <div class="eyebrow">Model directory</div>
               <h2>What can a centre verify?</h2>
             </div>
-            <p>Choose an issuer and a claim. In this example, the booking service decides whose evidence to accept.</p>
+            <p>Anna wants to speak under a pseudonym and vote in a community poll. Choose an issuer and a claim. Which evidence can the community accept?</p>
           </div>
           <noscript><p class="note">Enable JavaScript to try the interactive example. The other sections and documents are available below.</p></noscript>
           <div class="play">
             <div class="controls">
               <h3>Issuer</h3>
               <div class="choice" id="issuer">
-                <button aria-pressed="true">Yacht club</button>
-                <button aria-pressed="false">Verification centre</button>
-                <button aria-pressed="false">Booking service</button>
+                <button aria-pressed="true">Participation service</button>
+                <button aria-pressed="false">Local centre</button>
+                <button aria-pressed="false">Poll organiser</button>
               </div>
               <h3>Claim</h3>
               <div class="choice" id="claim">
-                <button aria-pressed="true">Membership</button>
-                <button aria-pressed="false">Human participation</button>
-                <button aria-pressed="false">Booking price</button>
-                <button aria-pressed="false">Permission to pay</button>
+                <button aria-pressed="true">Presence now</button>
+                <button aria-pressed="false">Eligibility to vote</button>
+                <button aria-pressed="false">Unused ballot</button>
+                <button aria-pressed="false">Human status for an agent</button>
               </div>
+              <label><input type="checkbox" id="refuse"><span>I decline this method</span></label>
               <label><input type="checkbox" id="suspend"><span>Recognition of this centre is suspended</span></label>
             </div>
             <div class="output" aria-live="polite" id="recognition"><span class="code"></span>
@@ -143,47 +144,46 @@
               <a href="#appeal" id="contest">How to challenge a decision</a>
             </div>
           </div>
-          <p class="note">The participants and time limits are fictional. The public registry is not yet operating. Try a sample mandate in the <a href="https://hinp.org/#demo">HInP demo</a>.</p>
+          <p class="note">Fictional issuers and time limits. No personal data is requested. The public directory is a proposal. <a href="https://hinp.org/#demo">See how HInP decides access</a></p>
         </div>
       </section>
       <section class="block dark" id="manifest">
         <div class="container">
           <div class="split">
             <div class="sticker">
-              <div class="eyebrow">Discussion draft</div>
+              <div class="eyebrow">Proposed revision · January 2027</div>
               <h2>HTF manifesto</h2>
-              <p class="lede">We want to know whom we trust, what we trust them to do and how to change our minds. We must retain that choice when software acts on our behalf.</p>
+              <p class="lede">The freedom to talk to people goes hand in hand with the freedom to keep your name private.</p>
               <div class="actions">
-                <a class="btn" href="HTF-Manifest-EN.pdf">Manifesto · PDF</a>
-                <a class="under" href="HTF-Manifest-EN.docx">DOCX</a>
+                <a class="btn" href="#rules">Proposed amendments</a>
               </div>
+              <p class="note">Previous draft · 0.1&nbsp; <a href="HTF-Manifest-EN.pdf">PDF</a> · <a href="HTF-Manifest-EN.docx">DOCX</a></p>
             </div>
             <div>
               <div class="pledge">
-                <h3>People set the limits</h3>
-                <p>I can ask an agent to find a ticket and buy it myself. My consent covers a specific action. I can withdraw it before the action takes place.</p>
+                <h3>A human conversation</h3>
+                <p>I can choose a space where only people take part. My agent has no personal access, even if I have passed a check.</p>
               </div>
               <div class="pledge">
-                <h3>A centre stands behind its claims</h3>
-                <p>A centre explains what it checked, how it checked it and how long the evidence remains valid. An independent party reviews the centre’s own work.</p>
+                <h3>Choice of method</h3>
+                <p>I can ask what a check establishes and what data it uses. APTOGON and independent alternatives must meet the same published criteria for each task.</p>
               </div>
               <div class="pledge">
-                <h3>The recipient decides</h3>
-                <p>A service can accept proof of club membership and still ask for consent to a booking. Joining the Federation never grants a centre access to every resource.</p>
+                <h3>Room for a pseudonym</h3>
+                <p>A private check should be the easiest path. A badge on a public profile requires separate permission. The Federation needs no central register of people or conversations.</p>
               </div>
               <div class="pledge">
-                <h3>Privacy comes first</h3>
-                <p>A single fact is often enough to establish authority. We rule out a universal register of people and any central collection of their request histories.</p>
+                <h3>A limited claim</h3>
+                <p>A centre states its method, the fact it checked and the expiry time. It publishes its error rates. The recipient decides which evidence to accept.</p>
               </div>
               <div class="pledge">
-                <h3>People can challenge decisions</h3>
-                <p>A person deserves a clear reason for refusal, an accessible way to try again and a review by someone independent of the original decision.</p>
+                <h3>An independent review</h3>
+                <p>An error or refusal does not make me a bot. I can try another method, see the reason for a decision and ask someone independent to review it.</p>
               </div>
               <div class="pledge">
-                <h3>Participation is voluntary</h3>
-                <p>A domain may change providers or leave the Federation. It retains its keys, rules and direct agreements with other domains.</p>
+                <h3>Freedom to leave</h3>
+                <p>I can withdraw my consent to future uses and ask what records will remain. A domain can change providers and keep its own keys and rules.</p>
               </div>
-              <p class="lede">We are coming together to test these commitments in practice. We will start with two independent services, one mandate and a person’s right to stop it in time.</p>
             </div>
           </div>
         </div>
@@ -196,11 +196,22 @@
               <h2>HTF draft charter</h2>
               <p class="lede">Membership, recognition as a centre and access to a resource are three separate decisions. These 16 articles propose rules for the pilot.</p>
               <div class="actions">
-                <a class="btn" href="HTF-Charter-EN.pdf">Charter · PDF</a>
-                <a class="under" href="HTF-Charter-EN.docx">Edit in Word</a>
+                <a class="btn" href="HTF-Charter-EN.pdf">Draft 0.1 · PDF</a>
+                <a class="under" href="HTF-Charter-EN.docx">0.1 · DOCX</a>
               </div>
             </div>
             <div>
+              <div class="amendments" id="changes">
+                <div class="eyebrow">Proposed amendments</div>
+                <h3>Articles 2–3 · Human participation</h3>
+                <p>Protect the choice to exclude automated participants. A delegation never transfers a person’s standing. Each domain recognises issuers for a specific purpose.</p>
+                <h3>Articles 10–12 · Evidence and oversight</h3>
+                <p>Publish scope, validity and revocation procedures. Report both missed automation and wrongful refusals. Test accessible alternatives and suspend only the affected scope when possible.</p>
+                <h3>Articles 13–14 · Appeals and consent</h3>
+                <p>Before a check, state its purpose, recipients, retention period and the effect of withdrawal. Offer an independent review and a practical non-biometric option. A local centre can attest to eligibility without sending a copy of an identity document.</p>
+                <p><a href="https://hinp.org/#docs">Read HInP White Paper 0.2</a></p>
+              </div>
+              <h3>Original draft · 0.1</h3>
               <p style="margin-bottom:24px">The charter awaits adoption. The jurisdiction, legal form and founding members remain open.</p>
               <details>
                 <summary>Foundations</summary>
@@ -291,6 +302,7 @@
                 <button aria-pressed="false">Credential error</button>
                 <button aria-pressed="false">Procedural error</button>
                 <button aria-pressed="false">Appeal needed</button>
+                <button aria-pressed="false">Request a different method</button>
               </div>
               <p class="eyebrow" id="recipient"></p>
               <pre id="letter" aria-live="polite"></pre>
@@ -333,7 +345,7 @@
               <h2>Where the Federation began</h2>
             </div>
             <div>
-              <p class="lede">The <a href="https://homosapience.org/en/manifest">Homo Sapience manifesto</a> asked how to establish human presence online. <a href="https://hinp.org/#protocol">HInP</a> adds rules for agents. The Federation aims to agree how independent reviewers can assess centres whose evidence services rely on.</p>
+              <p class="lede">The <a href="https://homosapience.org/en/manifest">Homo Sapience manifesto</a> connects protection from bots with anonymous participation. <a href="https://hinp.org/#protocol">HInP</a> proposes separate rules for people and machines. HTF would let independent reviewers assess the centres that provide evidence.</p>
               <p class="note">HInP is open to non-members. APTOGON may participate on the same terms as any other method.</p>
             </div>
           </div>
@@ -341,7 +353,7 @@
       </section>
     </main>
     <footer>
-      <div class="container"><span><strong>HTF</strong> / Draft 0.1 · December 2026</span>
+      <div class="container"><span><strong>HTF</strong> / Discussion draft · January 2027</span>
         <div class="actions">
           <a href="https://homosapience.org/en/manifest">Homo Sapience</a>
           <a href="https://hinp.org/">HInP protocol</a>

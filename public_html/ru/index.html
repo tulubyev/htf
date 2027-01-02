@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Федерация центров доверия – полномочия и устав HTF</title>
-    <meta name="description" content="Как центры доверия могут признавать полномочия друг друга? Изучите учебный каталог HTF, манифест, проект устава и порядок обжалования решений.">
+    <meta name="description" content="Как оставить общение за людьми и сохранить право на псевдоним? Сравните полномочия независимых центров, способы проверки и порядок обжалования отказа.">
     <meta name="theme-color" content="#ffffff">
     <meta name="robots" content="max-image-preview:large">
     <link rel="canonical" href="https://htf.network/ru/">
@@ -19,15 +19,15 @@
     <meta property="og:locale:alternate" content="en_GB">
     <meta property="og:url" content="https://htf.network/ru/">
     <meta property="og:title" content="Федерация центров доверия – полномочия и устав HTF">
-    <meta property="og:description" content="Как центры доверия могут признавать полномочия друг друга? Изучите учебный каталог HTF, манифест, проект устава и порядок обжалования решений.">
+    <meta property="og:description" content="Как оставить общение за людьми и сохранить право на псевдоним? Сравните полномочия независимых центров, способы проверки и порядок обжалования отказа.">
     <meta property="og:image" content="https://htf.network/preview-ru.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Знак Федерации центров доверия и девиз «Доверие можно проверить».">
+    <meta property="og:image:alt" content="Федерация центров доверия. Право на общение под псевдонимом.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://htf.network/preview-ru.jpg">
-    <meta name="twitter:image:alt" content="Знак Федерации центров доверия и девиз «Доверие можно проверить».">
+    <meta name="twitter:image:alt" content="Федерация центров доверия. Право на общение под псевдонимом.">
     <link rel="preload" href="../inter-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../style.css">
     <script defer src="../app.js"></script>
@@ -54,7 +54,7 @@
           "@id": "https://htf.network/ru/#webpage",
           "url": "https://htf.network/ru/",
           "name": "Федерация центров доверия – полномочия и устав HTF",
-          "description": "Как центры доверия могут признавать полномочия друг друга? Изучите учебный каталог HTF, манифест, проект устава и порядок обжалования решений.",
+          "description": "Как оставить общение за людьми и сохранить право на псевдоним? Сравните полномочия независимых центров, способы проверки и порядок обжалования отказа.",
           "inLanguage": "ru",
           "isPartOf": {
             "@id": "https://htf.network/#website"
@@ -97,8 +97,8 @@
         <div class="container stage">
           <div class="intro">
             <div class="eyebrow">Human Trust Federation <span>Инициатива</span></div>
-            <h1>Доверие можно <br><em>проверить.</em></h1>
-            <p class="lede">Федерация центров доверия предлагает общие правила проверки. Узнайте, кто вправе подтвердить факт, на какой срок и как оспорить решение.</p>
+            <h1>Общение с людьми. <em>Право на псевдоним.</em></h1>
+            <p class="lede">Сообщество может вести беседу только с людьми, сохраняя их право на псевдоним. Федерация предлагает общие правила для независимых центров доверия, чтобы человек мог выбрать способ проверки и оспорить ошибку.</p>
             <div class="actions">
               <a class="btn" href="#centres">Проверить полномочия</a>
               <a class="under" href="#manifest">Читать манифест</a>
@@ -119,24 +119,25 @@
               <div class="eyebrow">Учебный каталог</div>
               <h2>Что вправе подтвердить центр?</h2>
             </div>
-            <p>Выберите участника и утверждение. В примере сервис бронирования сам определяет, чьим подтверждениям доверять.</p>
+            <p>Анна хочет общаться под псевдонимом и проголосовать в своём сообществе. Выберите источник и факт. Какое подтверждение сможет принять сообщество?</p>
           </div>
           <noscript><p class="note">Для интерактивного примера включите JavaScript. Остальные разделы и документы доступны ниже.</p></noscript>
           <div class="play">
             <div class="controls">
               <h3>Источник подтверждения</h3>
               <div class="choice" id="issuer">
-                <button aria-pressed="true">Яхтенный клуб</button>
-                <button aria-pressed="false">Центр проверки</button>
-                <button aria-pressed="false">Сервис брони</button>
+                <button aria-pressed="true">Сервис проверки участия</button>
+                <button aria-pressed="false">Местный центр</button>
+                <button aria-pressed="false">Организатор голосования</button>
               </div>
               <h3>Утверждение</h3>
               <div class="choice" id="claim">
-                <button aria-pressed="true">Членство</button>
-                <button aria-pressed="false">Участие человека</button>
-                <button aria-pressed="false">Цена брони</button>
-                <button aria-pressed="false">Разрешение на оплату</button>
+                <button aria-pressed="true">Участие сейчас</button>
+                <button aria-pressed="false">Право голоса</button>
+                <button aria-pressed="false">Бюллетень не использован</button>
+                <button aria-pressed="false">Статус человека для агента</button>
               </div>
+              <label><input type="checkbox" id="refuse"><span>Я отказываюсь от этого способа проверки</span></label>
               <label><input type="checkbox" id="suspend"><span>Признание этого центра приостановлено</span></label>
             </div>
             <div class="output" aria-live="polite" id="recognition"><span class="code"></span>
@@ -146,47 +147,46 @@
               <a href="#appeal" id="contest">Как оспорить решение</a>
             </div>
           </div>
-          <p class="note">Здесь только вымышленные участники и сроки. Публичный реестр ещё не работает. Пример поручения можно проверить в <a href="https://hinp.org/ru/#demo">демонстрации HInP</a>.</p>
+          <p class="note">Все источники и сроки в примере условны. Персональные данные не запрашиваются. Публичный каталог пока в проекте. <a href="https://hinp.org/ru/#demo">Посмотреть правила допуска HInP</a></p>
         </div>
       </section>
       <section class="block dark" id="manifest">
         <div class="container">
           <div class="split">
             <div class="sticker">
-              <div class="eyebrow">Проект для обсуждения</div>
+              <div class="eyebrow">Предложение к обсуждению · Январь 2027</div>
               <h2>Манифест HTF</h2>
-              <p class="lede">Мы хотим знать, кому доверяем, в каком вопросе и как изменить своё решение. Это право должно сохраняться и тогда, когда от нашего имени действуют программы.</p>
+              <p class="lede">Право общаться с людьми должно сочетаться с правом не раскрывать своё имя.</p>
               <div class="actions">
-                <a class="btn" href="../HTF-Manifest-RU.pdf">Манифест · PDF</a>
-                <a class="under" href="../HTF-Manifest-RU.docx">DOCX</a>
+                <a class="btn" href="#rules">Поправки к уставу</a>
               </div>
+              <p class="note">Предыдущая редакция · 0.1&nbsp; <a href="../HTF-Manifest-RU.pdf">PDF</a> · <a href="../HTF-Manifest-RU.docx">DOCX</a></p>
             </div>
             <div>
               <div class="pledge">
-                <h3>Человек определяет границы поручения</h3>
-                <p>Я могу доверить агенту поиск билета и оставить за собой покупку. Моё согласие относится к конкретному действию. Я вправе отозвать его до исполнения.</p>
+                <h3>Право на общение с людьми</h3>
+                <p>Я могу выбрать пространство только для людей. Даже пройдя проверку, я не могу передать своему агенту право участвовать в личной беседе.</p>
               </div>
               <div class="pledge">
-                <h3>Центр отвечает за свои слова</h3>
-                <p>Центр сообщает, что он проверил, каким способом и до какого срока действует подтверждение. Тот, кто проверяет других, сам проходит независимую проверку.</p>
+                <h3>Выбор способа проверки</h3>
+                <p>Я вправе знать, что подтверждает проверка и какие данные для неё нужны. Для APTOGON и независимых альтернатив действуют одинаковые открытые критерии по каждой задаче.</p>
               </div>
               <div class="pledge">
-                <h3>Получатель решает сам</h3>
-                <p>Сервис вправе принять подтверждение членства в клубе и отдельно запросить согласие на бронь. Участие центра в Федерации не открывает ему доступ ко всем ресурсам.</p>
+                <h3>Право на псевдоним</h3>
+                <p>По умолчанию результат проверки остаётся закрытым. Для значка на публичном профиле нужно отдельное согласие. Федерации не нужен единый реестр людей и их бесед.</p>
               </div>
               <div class="pledge">
-                <h3>Частная жизнь остаётся частной</h3>
-                <p>Для проверки права на действие часто достаточно одного факта. Мы исключаем общий реестр людей и сбор истории их обращений в одном месте.</p>
+                <h3>Границы доверия</h3>
+                <p>Центр указывает метод, подтверждённый факт и срок. Он публикует данные об ошибках. Получатель решает, чьи подтверждения принимать.</p>
               </div>
               <div class="pledge">
-                <h3>Решение можно оспорить</h3>
-                <p>Человек должен получить понятную причину отказа, доступный способ повторной проверки и возможность обратиться к тому, кто не принимал первое решение.</p>
+                <h3>Независимый пересмотр</h3>
+                <p>Ошибка или отказ от проверки не делают меня ботом. Я могу выбрать другой метод, узнать причину решения и обратиться к тому, кто не принимал его первоначально.</p>
               </div>
               <div class="pledge">
-                <h3>Выход остаётся свободным</h3>
-                <p>Каждый домен может сменить поставщика или выйти из Федерации. Он сохраняет собственные ключи, правила и прямые соглашения с другими доменами.</p>
+                <h3>Свобода выхода</h3>
+                <p>Я могу отозвать согласие на дальнейшую обработку и узнать, какие записи сохранятся. Домен вправе сменить поставщика, сохранив свои ключи и правила.</p>
               </div>
-              <p class="lede">Мы объединяемся, чтобы эти обещания можно было проверить на практике. Начнём с малого. Два независимых сервиса, одно поручение и право человека вовремя его остановить.</p>
             </div>
           </div>
         </div>
@@ -199,11 +199,22 @@
               <h2>Проект устава HTF</h2>
               <p class="lede">Членство в Федерации, признание центра и доступ к ресурсу — три отдельных решения. Предлагаемые правила пилота изложены в 16 статьях.</p>
               <div class="actions">
-                <a class="btn" href="../HTF-Charter-RU.pdf">Устав · PDF</a>
-                <a class="under" href="../HTF-Charter-RU.docx">Править в Word</a>
+                <a class="btn" href="../HTF-Charter-RU.pdf">Проект 0.1 · PDF</a>
+                <a class="under" href="../HTF-Charter-RU.docx">0.1 · DOCX</a>
               </div>
             </div>
             <div>
+              <div class="amendments" id="changes">
+                <div class="eyebrow">Предлагаемые поправки</div>
+                <h3>Статьи 2–3 · Участие человека</h3>
+                <p>Закрепить право исключать автоматических участников. Запретить передачу статуса человека по поручению. Каждый домен признаёт центр для определённой цели.</p>
+                <h3>Статьи 10–12 · Проверка и надзор</h3>
+                <p>Публиковать область признания, сроки и порядок отзыва. Учитывать пропущенную автоматизацию и ошибочные отказы людям. Проверять доступность альтернатив. По возможности приостанавливать только затронутое полномочие.</p>
+                <h3>Статьи 13–14 · Обжалование и согласие</h3>
+                <p>До проверки раскрывать цель, получателей данных, сроки хранения и последствия отзыва согласия. Предлагать независимый пересмотр и доступный способ без биометрии. Местный центр может подтвердить право участия без пересылки копии документа.</p>
+                <p><a href="https://hinp.org/ru/#docs">Открыть HInP White Paper 0.2</a></p>
+              </div>
+              <h3>Исходный проект · 0.1</h3>
               <p style="margin-bottom:24px">Устав ещё не принят. Предстоит определить юрисдикцию, правовую форму и состав учредителей.</p>
               <details>
                 <summary>Основы Федерации</summary>
@@ -294,6 +305,7 @@
                 <button aria-pressed="false">Ошибка в удостоверении</button>
                 <button aria-pressed="false">Нарушена процедура</button>
                 <button aria-pressed="false">Нужна апелляция</button>
+                <button aria-pressed="false">Нужен другой способ проверки</button>
               </div>
               <p class="eyebrow" id="recipient"></p>
               <pre id="letter" aria-live="polite"></pre>
@@ -336,7 +348,7 @@
               <h2>Откуда выросла Федерация</h2>
             </div>
             <div>
-              <p class="lede">В <a href="https://homosapience.org/en/manifest">манифесте Homo Sapience</a> поставлен вопрос о присутствии человека в интернете. Проект <a href="https://hinp.org/ru/#protocol">HInP</a> добавляет правила для действий агентов. Федерации предстоит согласовать, как независимо проверять центры, на чьи подтверждения опираются сервисы.</p>
+              <p class="lede"><a href="https://homosapience.org/en/manifest">Манифест Homo Sapience</a> связывает защиту от ботов с анонимностью. <a href="https://hinp.org/ru/#protocol">HInP</a> предлагает разделить права людей и машин. Задача HTF — организовать независимую проверку центров доверия.</p>
               <p class="note">Применять HInP можно и без членства в HTF. APTOGON может участвовать на общих основаниях.</p>
             </div>
           </div>
@@ -344,7 +356,7 @@
       </section>
     </main>
     <footer>
-      <div class="container"><span><strong>HTF</strong> &nbsp; / &nbsp; Проект 0.1 &nbsp; · &nbsp; Декабрь 2026</span>
+      <div class="container"><span><strong>HTF</strong> &nbsp; / &nbsp; Проект для обсуждения &nbsp; · &nbsp; Январь 2027</span>
         <div class="actions">
           <a href="https://homosapience.org/en/manifest">Homo Sapience</a>
           <a href="https://hinp.org/ru/">Протокол HInP</a>
